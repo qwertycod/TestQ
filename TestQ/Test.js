@@ -157,3 +157,74 @@ document.head.appendChild(style);
  
 // Usage:
 const highlighter = createHighlightManager();
+
+
+///// theme context etc
+
+import React, { useState, useEffect, useRef, useLayoutEffect, createContext, useContext } from 'react'
+const ThemeContext = createContext({
+    theme: '',
+    toggleTheme: ''
+})
+const comp1 = (props) => {
+    const inputRef = useRef();
+    useEffect(() => {
+        const x = inputRef.current.offsetWidth
+        //alert(x)
+    }, [])
+    const SimpleComp = (p) => {
+        return <h2>Welcome to the Dashboard , np = {p.np}</h2>
+    };
+    const HocOutput = hoc(SimpleComp);
+    const [theme1, setTheme] = useState("dark");
+    const toggleTheme1 = () =>
+        setTheme((p) => p == 'dark' ? 'light' : 'dark')
+    return (
+        <ThemeContext.Provider value={{ theme: theme1, toggleTheme: toggleTheme1 }}>
+            <>
+                <div>test comp is ok </div>
+                <input type='text' style={{ 'color': 'blue', 'background': 'red', 'width': '280px' }} ref={inputRef} />
+                <div>
+
+                </div>
+                <div>
+                    <HocOutput np={1} />
+                </div>
+                <div><CompWithTheme /></div>
+            </>
+        </ThemeContext.Provider>
+    )
+}
+export default comp1
+
+const CompWithTheme = (props) => {
+    const { theme, toggleTheme } = useContext(ThemeContext);
+    const handler = toggleTheme
+    const style = {
+        background: theme === "light" ? "#fff" : "#333",
+        color: theme === "light" ? "#000" : "#fff",
+        padding: "10px",
+        marginTop: "10px"
+    };
+    //   const  style={{ background: theme === "light" ? "#fff" : "#333", color: theme === "light" ? "#000" : "#fff" }}
+    return (
+        <>
+            <div style={{ background: theme === "light" ? "#fff" : "#333", color: theme === "light" ? "#000" : "#fff" }}>hello</div>
+            <div>
+                <div style={style}>Current theme: {theme}</div>
+                <button onClick={toggleTheme}>Toggle Theme</button>
+            </div>
+        </>
+    )
+}
+const hoc = (InputComp) => {
+    return (props) => {
+        if (true) {
+            return <InputComp {...props} np={1} />
+        }
+        else {
+            return <p>blank</p>
+        }
+    }
+}
+ 

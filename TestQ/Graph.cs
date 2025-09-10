@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TestQ.Graphs;
 
 namespace TestQ.Graphs
 {
@@ -53,6 +54,41 @@ namespace TestQ.Graphs
                 Console.WriteLine();
             }
         }
+    }
+
+    public class Tree 
+    {
+        public string Name { get; set; }
+        public Tree[] ChildTree { get; set; }
+
+        public static List<Tree> list =  new List<Tree>
+        {
+            new Tree
+            {
+                Name = "Tree",
+                ChildTree = new[]
+                {
+                    new Tree { Name = "Tree.1", ChildTree = Array.Empty<Tree>()
+                },
+                    new Tree 
+                    { 
+                        Name = "Tree.2",
+                        ChildTree = new[]
+                        {
+                            new Tree { Name = "Tree2.1", ChildTree = Array.Empty<Tree>()
+                        },
+                            new Tree { Name = "Tree2.2", ChildTree = new[]
+                        {
+                                    new Tree { Name = "Tree3.1", ChildTree = Array.Empty<Tree>()
+                                },
+                                    new Tree { Name = "Tree3.2", ChildTree = Array.Empty<Tree>() }
+                                } }
+                        }
+                    }
+                }
+            }
+        };
+
     }
 
 }

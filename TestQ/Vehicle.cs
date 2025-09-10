@@ -72,7 +72,7 @@ namespace TestQ
     {
         public virtual string GetAccessLevel()
         {
-            return "Basic Access";
+            return "Basic Access granted";
         }
     }
 
@@ -80,7 +80,7 @@ namespace TestQ
     {
         public override string GetAccessLevel()
         {
-            return "Senior Access";
+            return "Senior Access granted";
         }
     }
 
@@ -96,7 +96,7 @@ namespace TestQ
     {
         public static string checkAccess(Student student)
         {
-            var access = student.GetAccessLevel();  // Error 
+            var access = student.GetAccessLevel();  // Error for TemporaryStudent
             return access;
         }
     }
@@ -112,11 +112,11 @@ namespace TestQ
 
             var result = AccessService.checkAccess(student);
             var result1 = AccessService.checkAccess(seniorStudent);
-            var result2 = AccessService.checkAccess(tempStudent);   // run time error
+            var result2 = AccessService.checkAccess(tempStudent);   // run time error for TemporaryStudent
         }
     }
 
-    // To implement LSV we create an Interface and pass the method GetAccessLevel() there and inhrit that Interface in the applicable classed
+    // To implement LSV LSP we create an Interface and pass the method GetAccessLevel() there and inherit that Interface in the applicable classes
     public interface IAccessService {
         string GetAccessLevel();
     }
