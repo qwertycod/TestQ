@@ -92,3 +92,25 @@ namespace TestQ.Graphs
     }
 
 }
+
+
+public class Test1
+{
+    private static Test1 _instance;
+
+    private Test1() { }
+
+    static Test1()
+    {
+        _instance = new Test1();
+    }
+
+    public static Test1 GetInstance()
+    {
+        if (_instance != null)
+        {
+            return _instance;
+        }
+        return null;
+    }
+}

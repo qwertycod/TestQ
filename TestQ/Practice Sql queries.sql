@@ -152,6 +152,17 @@ join EmpSalary s on e.Id = s.EmpId
 join EmpSalary s2 on m.Id = s2.EmpId
  and  s.Salary > s2.Salary
 
+
+-- student - name, citycode ; city - cityname, citycode
+-- get count of student by city name
+;with cte as(
+select s.name as sname,  c.cityname as cityname from student s 
+join city c 
+on s.cityCode = c.citycode
+)
+select cityname, count(*) as count from cte 
+group by cityname
+
 ---  select first letter from emp name
 select substring(empname,1,charindex(' ', empname)) from emp
  
@@ -202,7 +213,7 @@ LEFT JOIN empsalary sm
 
 
 
---find the maximum salary of employees under each manager,
+--find the maximum salary of employees under each manager
 
 
 ;with cte as(
@@ -326,7 +337,7 @@ where rank = 1
 
 
 -- Find Employees Without Salary Records
-  select * from emp e
+ select * from emp e
  where not exists (
  select 1 from EmpSalary s 
  where s.EmpId = e.id
@@ -336,3 +347,7 @@ where rank = 1
  select isnull(managerid, id) from emp	-- all feild should be of same type
 
 select coalesce(managerid, id, 'na') from emp
+
+
+-- diff types of datatype
+char, varchar, nvarchar, int, decimal, money, smallmoney

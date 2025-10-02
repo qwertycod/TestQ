@@ -33,7 +33,7 @@ namespace TestQ
         public void Print() => Console.WriteLine("Super Child");
     }
 
-    public class SuperNormalChild : Child
+    public sealed class SuperNormalChild : Child
     {
         public new void Print() => Console.WriteLine("Super normal Child");
     }
@@ -83,11 +83,22 @@ namespace TestQ
             Console.WriteLine("Second Task completed");
             return 4;
         }
-
+            
         static async Task Main(string[] args)
         {
+            MyClass m = new MyClass();
+            m.Show();
+
+            IFirst i1 = new MyClass();
+            i1.Show();
+
+            Program1 p1 = new Program1();
+            var res1 = p1.m1(5);
+            
             string o = "1";
             Console.WriteLine("start");
+
+            var t11 = Test1.GetInstance();
 
             var value1 = SingleTon_config.Instance(27).BaseNumber;
             var value2 = SingleTon_config.Instance(28).BaseNumber;
@@ -236,8 +247,8 @@ namespace TestQ
             //Parent p2 = new SuperNormalChild();
             //p2.Print();
 
-            //SuperNormalChild snc = new SuperNormalChild();
-            //snc.Print();
+            SuperNormalChild snc = new SuperNormalChild();
+            snc.Print();
 
             //virtual override
             //TestAnimal testDog = new TestDog();
@@ -1083,12 +1094,11 @@ namespace TestQ
                 };
 
             var fod = employees.FirstOrDefault(e => e.Salary == 1);     //null as no match
-          //  var ff = employees.First(e => e.Salary == 1);  // error
+          //var ff = employees.First(e => e.Salary == 1);  // error
             var single = employees.Single(e => e.Id == 1);  // ok
-          //  var single2 = employees.Single(e => e.Salary == 1050);  // error because of 2 match
-          //  var sof = employees.SingleOrDefault(e => e.Salary == 1050);  // error because of 2 match
+          //var single2 = employees.Single(e => e.Salary == 1050);  // error because of 2 match
+          //var sof = employees.SingleOrDefault(e => e.Salary == 1050);  // error because of 2 match
             var sof2 = employees.SingleOrDefault(e => e.Salary == 999);  // null as no match
-
 
             var departments = new List<Department>
                 {
@@ -1118,15 +1128,13 @@ namespace TestQ
                              join d in departments
                              on e.DepartmentId equals d.Id
                              group e by d.DeptName into g
-                             select g;
-                             
+                             select g;                             
 
             foreach (var t in groupOutput)      // contains 3 groups
             {
                 var x = t.FirstOrDefault();
                 Console.WriteLine(x);
             }
-
 
             //  provide only deptname and id not emp info
             var groupbyDepCount1 = from e in employees
@@ -1141,9 +1149,7 @@ namespace TestQ
                                       empGroup = g
                                   };
 
-
-
-            // Need Group by DeptName  Output -
+            // Need Group by DeptName Output
             //name = HR, count = 1
             //name = Finance, count = 2
             //name = Science, count = 3
@@ -1416,16 +1422,40 @@ class Test : IA, IB
     {
         Console.WriteLine("A");
     }
-    //void IA.Hello()
-    //{
-    //    Console.WriteLine("Hello to all-A");
-    //}
-    //void IB.Hello()
-    //{
-    //    Console.WriteLine("Hello to all-B");
-    //}
 
+    public void Hello()
+    {
+        Console.WriteLine("Hello to all");
+    }
 }
+
+public interface IFirst
+{
+    void Show();
+}
+
+public interface ISecond
+{
+    void Show();
+}
+
+class MyClass : IFirst, ISecond
+{
+     void IFirst.Show()
+    {
+        Console.WriteLine("IFirst.Show");
+    }
+
+    void ISecond.Show()
+    {
+        Console.WriteLine("ISecond.Show");
+    }
+    public void Show()
+    {
+        Console.WriteLine("Hello to all");
+    }
+}
+
 
 /*
  finding root of the number, check is connected ? and union of 2 numbers.
@@ -1574,7 +1604,6 @@ class Animal : Organism
 
     }
 }
-
 class Cat : Animal
 {
     public Cat(int Legs, string Kingdom, string Name) : base(Legs, Kingdom, Name)
@@ -1582,13 +1611,11 @@ class Cat : Animal
 
     }
 }
-
 class Student
 {
     public int Age { get; set; }
     public string Name { get; set; }
 }
-
 public class Employee { 
     public string Name { get; set; }
     public int Id { get; set; }
@@ -1886,12 +1913,14 @@ public class Invoice
 public abstract class Customer
 {
     public abstract double GetDiscount();
+    private int test() => 5;
 }
 
 // Extension 1
 public class RegularCustomer : Customer
 {
     public override double GetDiscount() => 10;
+  //  public int getTest() => test();     // compile error as test is private in base class
 }
 
 // Extension 2
@@ -1924,4 +1953,18 @@ public class PurchaseComparer : IEqualityComparer<Purchase>
     {
         return HashCode.Combine(obj.UserId, obj.Item, obj.Amount, obj.PurchaseDate);
     }
+}
+
+public class Program1
+{
+    public int m1(int i)
+    {
+        return m2(5);
+    }
+
+    public int m2(int i)
+    {
+        var p = new Program1();
+        return i * 5;
+    }   
 }
